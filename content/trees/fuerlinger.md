@@ -3,7 +3,7 @@ id: "fuerlinger"
 title: "Chronik der Familie Fürlinger"
 subtitle: "Oberneukirchen – Reichenthal – Schenkenfelden (ca. 1595–2018)"
 period: "ca. 1595–2018"
-persons: 805
+persons: 810
 photos: 0
 sourceFolder: "Chroniken_gesamt_211226"
 root: "f-ego-001"
@@ -14,7 +14,7 @@ root: "f-ego-001"
 Oberneukirchen – Reichenthal – Schenkenfelden (ca. 1595–2018)
 
 - Zeitraum: ca. 1595–2018
-- Personen: 805 in 14 Generationen (Zweige Fürlinger, Schiefer/Pree, Wurm/Gstöttner, Birngruber)
+- Personen: 810 in 15 Generationen (Zweige Fürlinger, Ther, Schiefer/Pree, Wurm/Gstöttner, Birngruber)
 - Quellen: 5 genealogische Dateien (ego.ahn, fuerl.ahn, schiefe2.ged, Stammbaumxls_Franz_Birngruber.xls, Fambirn.doc) + Familienangabe vom 20.12.2026
 
 ## Hinweise
@@ -31,3 +31,4 @@ Oberneukirchen – Reichenthal – Schenkenfelden (ca. 1595–2018)
 - [Stammbaumxls_Franz_Birngruber.xls – Stammbaum Franz Birngruber (ab Simon Pirngruber um 1600)](../sources/fuerlinger/stammbaum-birngruber-xls.md)
 - [Fambirn.doc – Chronik der Familie Birngruber (Fambirn.doc)](../sources/fuerlinger/fambirn-doc.md)
 - [Angabe Josef Fürlinger, 20.12.2026 – Mündliche Angabe Josef Fürlinger (20.12.2026) – Verbindung Fürlinger ↔ Leitner](../sources/fuerlinger/angabe-josef-fuerlinger-2026.md)
+- [GitHub Issue #6 – Korrektur/Ergänzung: Josef Fürlinger (f-ego-005) – Ehe und Kinder](../sources/fuerlinger/github-issue-6.md)

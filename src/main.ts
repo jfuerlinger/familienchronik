@@ -105,7 +105,7 @@ function graph(focusId?: string) {
     '<select id="gb">' + opts(uniq(D.people.filter(p => !st.g.tree || p.tree === st.g.tree).map(p => p.branch)), st.g.branch, 'Alle Zweige') + '</select>' +
     '<button id="gf">Einpassen</button></div>' +
     '<div class="bar" style="font-size:.85rem">' + [['ep', 'Eltern-Kind'], ['em', 'Partner'], ['es', 'Geschwister'], ['er', 'Verwandt']].map(([k, l]) => '<label><input type="checkbox" id="' + k + '"' + ((st.g as any)[k] ? ' checked' : '') + '> ' + l + '</label>').join(' ') + '</div>' +
-    '<p class="mut">' + sub.length + ' Personen, ' + E.length + ' Kanten' + (focusP ? ' · Fokus: ' + esc(focusP.name) : '') + (capped ? ' (auf 180 Knoten begrenzt – für alle 924 Personen nutze den Tab „Stammbaum“)' : '') + '</p>' +
+    '<p class="mut">' + sub.length + ' Personen, ' + E.length + ' Kanten' + (focusP ? ' · Fokus: ' + esc(focusP.name) : '') + (capped ? ' (auf 180 Knoten begrenzt – für alle ' + D.people.length + ' Personen nutze den Tab „Stammbaum“)' : '') + '</p>' +
     '<div class="desk"><svg id="g" height="620" viewBox="0 0 ' + maxW + ' ' + maxH + '"><g id="vp">' +
     E.map(([a, b, c]) => { const [x1, y1] = pos.get(a)!, [x2, y2] = pos.get(b)!; return '<line class="e-' + c + '" x1="' + (x1 + W / 2) + '" y1="' + (y1 + H / 2) + '" x2="' + (x2 + W / 2) + '" y2="' + (y2 + H / 2) + '"/>'; }).join('') +
     sub.map(p => { const [x, y] = pos.get(p.id)!; return '<g class="n' + (p.id === focus ? ' sel' : '') + '" data-id="' + p.id + '" transform="translate(' + x + ',' + y + ')"><rect width="' + W + '" height="' + H + '" rx="8"/><text x="8" y="21">' + esc(p.name.slice(0, 19)) + '</text></g>'; }).join('') +
