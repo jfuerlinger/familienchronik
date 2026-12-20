@@ -1,7 +1,8 @@
 import './style.css';
 import data from './content.json';
+import { mountStammbaumCanvas, renderMapsLink } from './stammbaum-canvas';
 type Partner = { id: string | null; name: string | null; marriageDate: string | null; marriagePlace: string | null };
-type Person = { id: string; name: string; tree: string; branch: string; generation: number; birthDate: string | null; deathDate: string | null; role: string | null; places: string[]; parents: string[]; partners: Partner[]; children: string[]; siblings: string[]; related: { id: string; label?: string }[]; sources: string[]; notes: string };
+type Person = { id: string; name: string; birthName?: string | null; tree: string; branch: string; generation: number; birthDate: string | null; birthPlace?: string | null; deathDate: string | null; deathPlace?: string | null; occupation?: string | null; role: string | null; places: string[]; parents: string[]; partners: Partner[]; children: string[]; siblings: string[]; related: { id: string; label?: string }[]; sources: string[]; notes: string };
 type Source = { id: string; tree: string; file: string; image: string; title: string; readability: string; people: string[]; summary: string };
 type Tree = { id: string; title: string; subtitle: string; period: string; body: string };
 const D = data as unknown as { trees: Tree[]; people: Person[]; sources: Source[] };
@@ -38,11 +39,11 @@ function people() {
 function person(id: string) {
   const p = P.get(id); if (!p) return (app.innerHTML = '<p>Person nicht gefunden.</p>');
   const prev = hist.length > 1 ? hist[hist.length - 2] : '';
-  app.innerHTML = '<div class="back"><a class="chip" href="#/">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a></div>' +
+  app.innerHTML = '<div class="back"><a class="chip" href="#/">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/tree/' + id + '">🌳 Im Stammbaum zentrieren</a><a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a></div>' +
     '<div class="card"><h1>' + esc(p.name) + '</h1><div class="mut">Stammbaum ' + esc(p.tree) + ' · Zweig ' + esc(p.branch) + ' · Generation ' + p.generation + '</div>' + (p.role ? '<p><i>' + esc(p.role) + '</i></p>' : '') +
-    '<p><b>Geboren:</b> ' + esc(p.birthDate ?? '–') + '<br><b>Gestorben:</b> ' + esc(p.deathDate ?? '–') + (p.places.length ? '<br><b>Orte:</b> ' + esc(p.places.join(', ')) : '') + '</p><h2>Details</h2><p>' + esc(p.notes || '–') + '</p></div>' +
+    '<p><b>Geboren:</b> ' + esc(p.birthDate ?? '–') + '<br><b>Gestorben:</b> ' + esc(p.deathDate ?? '–') + (p.places.length ? '<br><b>Orte:</b> ' + p.places.map(pl => renderMapsLink(pl)).join(' ') : '') + '</p><h2>Details</h2><p>' + esc(p.notes || '–') + '</p></div>' +
     '<div class="card"><h2>Familie</h2>' + [['Eltern', p.parents], ['Kinder', p.children], ['Geschwister', p.siblings]].filter(x => x[1].length).map(([t, l]) => '<p><b>' + t + ':</b><br>' + (l as string[]).map(pl).join('') + '</p>').join('') +
-    p.partners.map(q => '<p><b>Partner/in:</b> ' + (q.id ? pl(q.id) : esc(q.name ?? '?')) + ' <span class="mut">' + esc([q.marriageDate && 'Heirat ' + q.marriageDate, q.marriagePlace].filter(Boolean).join(', ')) + '</span></p>').join('') +
+    p.partners.map(q => '<p><b>Partner/in:</b> ' + (q.id ? pl(q.id) : esc(q.name ?? '?')) + ' <span class="mut">' + [q.marriageDate ? esc('Heirat ' + q.marriageDate) : '', q.marriagePlace ? renderMapsLink(q.marriagePlace) : ''].filter(Boolean).join(', ') + '</span></p>').join('') +
     p.related.map(r => '<p><b>' + esc(r.label ?? 'Verwandt') + ':</b> ' + pl(r.id) + '</p>').join('') + '</div><div class="card"><h2>Quellen (Originalfotos)</h2>' + thumbs(p.sources) + '</div>';
   const bk = app.querySelector('#bk'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); hist.pop(); history.back(); });
 }
@@ -96,17 +97,22 @@ function graph(id?: string) {
   (app.querySelector('#gb') as HTMLSelectElement).onchange = e => { g.branch = (e.target as HTMLSelectElement).value; re(); };
   app.querySelectorAll('input[data-k]').forEach(c => ((c as HTMLInputElement).onchange = e => { (g as any)[(c as HTMLElement).dataset.k!] = (e.target as HTMLInputElement).checked; re(); }));
 }
-// Stammbaum
-function tree() {
-  const gens = [...new Set(D.people.map(p => p.generation))].sort((a, b) => a - b);
-  const pos = new Map<string, [number, number]>(); const by = gens.map(n => D.people.filter(p => p.generation === n).sort((a, b) => a.branch.localeCompare(b.branch) || a.name.localeCompare(b.name)));
-  const W = Math.max(...by.map(l => l.length)) * 135 + 40, H = gens.length * 90 + 40; by.forEach((l, gi) => l.forEach((p, i) => pos.set(p.id, [W / 2 + (i - (l.length - 1) / 2) * 135, 50 + gi * 90])));
-  const sv = st.g; const keep = { ...sv }; Object.assign(sv, { ep: true, em: true, es: false, er: false }); const s = svgOf(pos, '', W, H); Object.assign(sv, keep);
-  app.innerHTML = '<h1>Stammbaum & Generationen</h1><div class="card"><b>Generationen-Übersicht</b><p>' + by.map((l, i) => '<a class="chip" data-gen="gen' + gens[i] + '" href="javascript:void 0">Gen. ' + gens[i] + ' · ' + l.length + '</a>').join('') + '</p></div>' +
-    '<div class="desk" style="overflow:auto">' + s.replace(/style="[^"]*"/, 'style="width:' + W + 'px;max-width:none;height:' + H + 'px"') + '</div><div class="mob">' + by.map((l, i) => '<div class="gen" id="gen' + gens[i] + '"><h2>Generation ' + gens[i] + '</h2><div class="list">' + l.map(p => '<a class="row" href="#/p/' + p.id + '"><b>' + esc(p.name) + '</b><br><small>' + esc(p.branch) + ' ' + esc(life(p)) + (p.parents.length ? ' · Kind von ' + esc(p.parents.map(x => P.get(x)?.name ?? x).join(' & ')) : '') + '</small></a>').join('') + '</div></div>').join('') + '</div>';
-  app.querySelectorAll('[data-gen]').forEach(c => c.addEventListener('click', () => { const t = document.getElementById((c as HTMLElement).dataset.gen!); if (t && t.offsetParent) t.scrollIntoView({ behavior: 'smooth' }); }));
-  app.querySelectorAll('.desk .n').forEach(n => n.addEventListener('click', () => (location.hash = '#/p/' + (n as HTMLElement).dataset.id)));
-  const dk = app.querySelector('.desk') as HTMLElement; dk.scrollLeft = (W - dk.clientWidth) / 2;
+// Stammbaum (Interaktiver Pan-&-Zoom-Canvas)
+let cleanupTree: (() => void) | null = null;
+function tree(focusId?: string) {
+  if (cleanupTree) { cleanupTree(); cleanupTree = null; }
+  cleanupTree = mountStammbaumCanvas({
+    container: app,
+    people: D.people,
+    peopleById: P,
+    sourcesByImage: S,
+    initialFocusId: focusId,
+    thumbUrl: th,
+    onFocusChange: (id) => {
+      const targetHash = '#/tree/' + encodeURIComponent(id);
+      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+    },
+  });
 }
 // Quellen
 let sq = '';
@@ -121,7 +127,10 @@ function route() {
   const h = location.hash || '#/'; if (hist[hist.length - 1] !== h) hist.push(h); const [, a, b] = h.split('/');
   document.querySelectorAll('.tabs a').forEach(x => x.classList.toggle('on', (x as HTMLElement).dataset.t === ({ p: 'p', '': 'p', graph: 'graph', tree: 'tree', sources: 'sources', s: 'sources' } as any)[a ?? '']));
   const id = b && decodeURIComponent(b);
-  if (a === 'p' && id) person(id); else if (a === 'graph') graph(id || undefined); else if (a === 'tree') tree(); else if (a === 'sources') sources(); else if (a === 's' && id) source(id); else people();
-  if (!(a === 'tree' && location.hash.includes('#gen'))) window.scrollTo(0, 0);
+  const isTree = a === 'tree';
+  document.body.classList.toggle('tree-mode', isTree);
+  if (!isTree && cleanupTree) { cleanupTree(); cleanupTree = null; }
+  if (a === 'p' && id) person(id); else if (a === 'graph') graph(id || undefined); else if (isTree) tree(id || undefined); else if (a === 'sources') sources(); else if (a === 's' && id) source(id); else people();
+  if (!isTree) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
