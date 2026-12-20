@@ -13,11 +13,19 @@ import {
   splitDateAndPlace,
   pickDefaultFocusId,
   collectPersonPlaces,
+  filterPeopleByTree,
 } from '../src/tree-layout.mjs';
 
 const contentPath = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../src/content.json');
 const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 const byId = new Map(content.people.map(p => [p.id, p]));
+
+test('filterPeopleByTree filtert korrekt nach Alle (924), Fürlinger (805) und Leitner (119)', () => {
+  assert.equal(filterPeopleByTree(content.people, '').length, 924);
+  assert.equal(filterPeopleByTree(content.people, 'all').length, 924);
+  assert.equal(filterPeopleByTree(content.people, 'fuerlinger').length, 805);
+  assert.equal(filterPeopleByTree(content.people, 'leitner').length, 119);
+});
 
 test('pickDefaultFocusId wählt eine Person mit Vorfahren und Nachkommen', () => {
   const focusId = pickDefaultFocusId(content.people);
@@ -27,16 +35,22 @@ test('pickDefaultFocusId wählt eine Person mit Vorfahren und Nachkommen', () =>
   assert.ok(p.children.length > 0, 'Default-Fokus soll Nachkommen (Ebenen danach) haben');
 });
 
-test('computeTreeLayout: überlappungsfrei & valide Kanten für zentrale Personen und alle Modi', () => {
+test('computeTreeLayout: überlappungsfrei & valide Kanten für beide Linien (Fürlinger & Leitner) und alle Modi', () => {
   const defaultId = pickDefaultFocusId(content.people);
   const sampleIds = [...new Set([
     defaultId,
+    'f-ego-001',
+    'f-ego-004',
+    'l-wolfgang-leitner',
+    'f-s2-i001',
     'p-simon-leitner',
     'p-michael-2-leitner',
     'p-josef-leitner-1905',
-  ].filter(id => byId.has(id)))];
+  ])];
 
-  assert.ok(sampleIds.length >= 3, 'Mindestens 3 Beispielpersonen vorhanden');
+  for (const id of sampleIds) {
+    assert.ok(byId.has(id), 'Pflicht-Testperson existiert: ' + id);
+  }
 
   for (const id of sampleIds) {
     for (const mode of ['hourglass', 'ancestors', 'descendants']) {
@@ -91,19 +105,37 @@ test('computeTreeLayout: überlappungsfrei & valide Kanten für zentrale Persone
   }
 });
 
-test('Sanduhr-Modus zeigt Ebenen davor (< 0), Zentrum (0) und Ebenen danach (> 0)', () => {
-  const focusId = pickDefaultFocusId(content.people);
+test('Brücken-Layout: Alexandra Fürlinger (f-ego-004) zeigt Wolfgang Leitner (l-wolfgang-leitner) als Partner auf Ebene 0', () => {
   const layout = computeTreeLayout(byId, {
-    focusId,
+    focusId: 'f-ego-004',
     mode: 'hourglass',
     ancDepth: 3,
     descDepth: 2,
     showSiblings: true,
   });
-  const nums = layout.levels.map(l => l.level);
-  assert.ok(nums.some(n => n < 0), 'Ebenen davor (< 0) vorhanden');
-  assert.ok(nums.includes(0), 'Ebene 0 vorhanden');
-  assert.ok(nums.some(n => n > 0), 'Ebenen danach (> 0) vorhanden');
+  const alexNode = layout.nodes.find(n => n.personId === 'f-ego-004');
+  const wolfNode = layout.nodes.find(n => n.personId === 'l-wolfgang-leitner');
+  assert.ok(alexNode && wolfNode, 'Alexandra und Wolfgang beide im Layout sichtbar');
+  assert.equal(alexNode.level, 0);
+  assert.equal(wolfNode.level, 0);
+  const partnerEdge = layout.edges.find(e => e.kind === 'partner' && e.fromKey === alexNode.key && e.toKey === wolfNode.key);
+  assert.ok(partnerEdge, 'Partner-Kante Alexandra ↔ Wolfgang vorhanden');
+});
+
+test('Sanduhr-Modus zeigt Ebenen davor (< 0), Zentrum (0) und Ebenen danach (> 0) für Fürlinger & Leitner', () => {
+  for (const focusId of ['f-ego-001', 'p-josef-leitner-1905']) {
+    const layout = computeTreeLayout(byId, {
+      focusId,
+      mode: 'hourglass',
+      ancDepth: 3,
+      descDepth: 2,
+      showSiblings: true,
+    });
+    const nums = layout.levels.map(l => l.level);
+    assert.ok(nums.some(n => n < 0), focusId + ': Ebenen davor (< 0) vorhanden');
+    assert.ok(nums.includes(0), focusId + ': Ebene 0 vorhanden');
+    assert.ok(nums.some(n => n > 0), focusId + ': Ebenen danach (> 0) vorhanden');
+  }
 });
 
 test('formatLevelLabel formatiert alle Ebenen eindeutig auf Deutsch', () => {

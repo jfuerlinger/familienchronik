@@ -579,11 +579,19 @@ export function splitDateAndPlace(raw) {
 }
 
 
+export function filterPeopleByTree(people, treeId) {
+  if (!Array.isArray(people)) return [];
+  if (!treeId || treeId === "all") return people;
+  return people.filter((p) => p.tree === treeId);
+}
+
 export function pickDefaultFocusId(people) {
   if (!Array.isArray(people) || people.length === 0) return null;
-  const preferred = people.find((p) => p.id === "p-josef-leitner-1905");
-  if (preferred && (preferred.parents || []).length > 0 && (preferred.children || []).length > 0) {
-    return preferred.id;
+  for (const prefId of ["f-ego-001", "p-josef-leitner-1905"]) {
+    const preferred = people.find((p) => p.id === prefId);
+    if (preferred && (preferred.parents || []).length > 0 && (preferred.children || []).length > 0) {
+      return preferred.id;
+    }
   }
   const withBoth = people
     .filter((p) => (p.parents || []).length > 0 && (p.children || []).length > 0)

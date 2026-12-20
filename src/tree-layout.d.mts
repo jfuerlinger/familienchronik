@@ -10,6 +10,7 @@ export type TreeMode = "hourglass" | "ancestors" | "descendants";
 export interface TreePersonLike {
   id: string;
   name: string;
+  tree?: string;
   birthPlace?: string | null;
   deathPlace?: string | null;
   places?: string[];
@@ -111,5 +112,6 @@ export function computeFitTransform(
 
 export function buildGoogleMapsUrl(place: string | null | undefined): string | null;
 export function splitDateAndPlace(raw: string | null | undefined): { datePart: string; placePart: string };
+export function filterPeopleByTree<T extends TreePersonLike>(people: T[], treeId: string): T[];
 export function pickDefaultFocusId<T extends TreePersonLike>(people: T[]): string | null;
 export function collectPersonPlaces(person: TreePersonLike | null | undefined): PlaceLink[];

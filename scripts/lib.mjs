@@ -13,9 +13,12 @@ export function load() {
   const c = d => walk(path.join(ROOT, 'content', d)).sort().map(parseMd);
   return { trees: c('trees'), people: c('people'), sources: c('sources') };
 }
+export function sourceKey(s) {
+  return s.image || s.key || (s.tree + '/' + s.id);
+}
 export function validate({ trees, people, sources }) {
   const errs = [];
-  const T = new Set(trees.map(t => t.data.id)), P = new Map(people.map(p => [p.data.id, p.data])), S = new Set(sources.map(s => s.data.image));
+  const T = new Set(trees.map(t => t.data.id)), P = new Map(people.map(p => [p.data.id, p.data])), S = new Set(sources.map(s => sourceKey(s.data)));
   const has = (p, k, id) => (k === 'partners' ? (p.partners || []).map(x => x.id) : (p[k] || [])).includes(id);
   for (const [id, p] of P) {
     if (!T.has(p.tree)) errs.push(id + ': unbekannter Stammbaum ' + p.tree);
@@ -29,7 +32,7 @@ export function validate({ trees, people, sources }) {
   }
   for (const s of sources) {
     const d = s.data;
-    if (!fs.existsSync(path.join(ROOT, 'public/images', d.image))) errs.push(d.id + ': Bild fehlt ' + d.image);
+    if (d.image && !fs.existsSync(path.join(ROOT, 'public/images', d.image))) errs.push(d.id + ': Bild fehlt ' + d.image);
     (d.people || []).forEach(i => P.has(i) || errs.push(d.id + ': unbekannte Person ' + i));
   }
   return errs;
