@@ -1,3 +1,4 @@
+import { buildPersonIssueUrl } from './issue-link.mjs';
 import {
   CARD_W,
   CARD_H,
@@ -60,6 +61,7 @@ interface MountOptions {
   container: HTMLElement;
   people: CanvasPerson[];
   peopleById: Map<string, CanvasPerson>;
+  treesById?: Map<string, { id: string; title?: string }>;
   sourcesByKey: Map<string, CanvasSource>;
   initialFocusId?: string;
   thumbUrl: (img: string) => string;
@@ -419,6 +421,7 @@ export function mountStammbaumCanvas(opts: MountOptions): () => void {
         '<div class="sb-panel-actions">' +
           '<button type="button" id="sb-panel-center" class="sb-btn-primary">' + TARGET_ICON + ' ' + (isCentered ? 'Zentriert' : 'Im Stammbaum zentrieren') + '</button>' +
           '<a class="sb-btn-secondary" href="#/p/' + esc(p.id) + '">📄 Vollansicht</a>' +
+          '<a class="sb-btn-secondary issue-link" href="' + esc(buildPersonIssueUrl(p, peopleById, opts.treesById ?? new Map())) + '" target="_blank" rel="noopener noreferrer" title="Öffnet ein vorausgefülltes GitHub-Issue zu dieser Person">✏️ Änderung per GitHub-Issue melden ↗</a>' +
         '</div>' +
       '</div>' +
       '<div class="sb-panel-body">' +

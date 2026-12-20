@@ -1,5 +1,6 @@
 import './style.css';
 import data from './content.json';
+import { buildPersonIssueUrl } from './issue-link.mjs';
 import { mountStammbaumCanvas, renderMapsLink } from './stammbaum-canvas';
 type Partner = { id: string | null; name: string | null; marriageDate: string | null; marriagePlace: string | null; note?: string | null };
 type Person = { id: string; name: string; birthName?: string | null; tree: string; branch: string; generation: number; birthDate: string | null; birthPlace?: string | null; deathDate: string | null; deathPlace?: string | null; occupation?: string | null; role: string | null; places: string[]; parents: string[]; partners: Partner[]; children: string[]; siblings: string[]; related: { id: string; label?: string }[]; sources: string[]; notes: string };
@@ -7,6 +8,7 @@ type Source = { id: string; tree: string; key: string; file: string; image: stri
 type Tree = { id: string; title: string; subtitle: string; period: string; body: string };
 const D = data as unknown as { trees: Tree[]; people: Person[]; sources: Source[] };
 const P = new Map(D.people.map(p => [p.id, p]));
+const TREES = new Map(D.trees.map(t => [t.id, t]));
 const S = new Map(D.sources.map(s => [s.key, s]));
 const BASE = import.meta.env.BASE_URL; const app = document.getElementById('app')!;
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -71,7 +73,7 @@ function people() {
 function person(id: string) {
   const p = P.get(id); if (!p) return (app.innerHTML = '<p>Person nicht gefunden.</p>');
   const prev = hist.length > 1 ? hist[hist.length - 2] : '';
-  app.innerHTML = '<div class="back"><a class="chip" href="#/">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/tree/' + id + '">🌳 Im Stammbaum zentrieren</a><a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a></div>' +
+  app.innerHTML = '<div class="back"><a class="chip" href="#/">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/tree/' + id + '">🌳 Im Stammbaum zentrieren</a><a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a><a class="chip issue-link" href="' + esc(buildPersonIssueUrl(p, P, TREES)) + '" target="_blank" rel="noopener noreferrer" title="Öffnet ein vorausgefülltes GitHub-Issue zu dieser Person">✏️ Änderung per GitHub-Issue melden ↗</a></div>' +
     '<div class="card"><h1>' + esc(p.name) + ' ' + (TREE_BADGE[p.tree] || '') + '</h1><div class="mut">Stammbaum ' + esc(p.tree) + ' · Zweig ' + esc(p.branch) + ' · Generation ' + p.generation + '</div>' + (p.role ? '<p><i>' + esc(p.role) + '</i></p>' : '') +
     '<p><b>Geboren:</b> ' + esc(p.birthDate ?? '–') + '<br><b>Gestorben:</b> ' + esc(p.deathDate ?? '–') + (p.places.length ? '<br><b>Orte:</b> ' + p.places.map(pl => renderMapsLink(pl)).join(' ') : '') + '</p><h2>Details</h2><p>' + esc(p.notes || '–') + '</p></div>' +
     '<div class="card"><h2>Familie</h2>' + [['Eltern', p.parents], ['Kinder', p.children], ['Geschwister', p.siblings]].filter(x => x[1].length).map(([t, l]) => '<p><b>' + t + ':</b><br>' + (l as string[]).map(pl).join('') + '</p>').join('') +
@@ -125,7 +127,7 @@ function graph(focusId?: string) {
 let cleanupTree: (() => void) | null = null;
 function tree(focusId?: string) {
   if (cleanupTree) { cleanupTree(); cleanupTree = null; }
-  cleanupTree = mountStammbaumCanvas({
+  cleanupTree = mountStammbaumCanvas({ treesById: TREES,
     container: app,
     people: D.people,
     peopleById: P,
