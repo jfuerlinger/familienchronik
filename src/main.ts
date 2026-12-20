@@ -73,7 +73,7 @@ function people() {
 function person(id: string) {
   const p = P.get(id); if (!p) return (app.innerHTML = '<p>Person nicht gefunden.</p>');
   const prev = hist.length > 1 ? hist[hist.length - 2] : '';
-  app.innerHTML = '<div class="back"><a class="chip" href="#/">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/tree/' + id + '">🌳 Im Stammbaum zentrieren</a><a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a><a class="chip issue-link" href="' + esc(buildPersonIssueUrl(p, P, TREES)) + '" target="_blank" rel="noopener noreferrer" title="Öffnet ein vorausgefülltes GitHub-Issue zu dieser Person">✏️ Änderung per GitHub-Issue melden ↗</a></div>' +
+  app.innerHTML = '<div class="back"><a class="chip" href="#/p">← Alle Personen</a>' + (prev && prev !== location.hash ? '<a class="chip" href="#" id="bk">← Zurück</a>' : '') + '<a class="chip" href="#/tree/' + id + '">🌳 Im Stammbaum zentrieren</a><a class="chip" href="#/graph/' + id + '">🕸️ Im Graph anzeigen</a><a class="chip issue-link" href="' + esc(buildPersonIssueUrl(p, P, TREES)) + '" target="_blank" rel="noopener noreferrer" title="Öffnet ein vorausgefülltes GitHub-Issue zu dieser Person">✏️ Änderung per GitHub-Issue melden ↗</a></div>' +
     '<div class="card"><h1>' + esc(p.name) + ' ' + (TREE_BADGE[p.tree] || '') + '</h1><div class="mut">Stammbaum ' + esc(p.tree) + ' · Zweig ' + esc(p.branch) + ' · Generation ' + p.generation + '</div>' + (p.role ? '<p><i>' + esc(p.role) + '</i></p>' : '') +
     '<p><b>Geboren:</b> ' + esc(p.birthDate ?? '–') + '<br><b>Gestorben:</b> ' + esc(p.deathDate ?? '–') + (p.places.length ? '<br><b>Orte:</b> ' + p.places.map(pl => renderMapsLink(pl)).join(' ') : '') + '</p><h2>Details</h2><p>' + esc(p.notes || '–') + '</p></div>' +
     '<div class="card"><h2>Familie</h2>' + [['Eltern', p.parents], ['Kinder', p.children], ['Geschwister', p.siblings]].filter(x => x[1].length).map(([t, l]) => '<p><b>' + t + ':</b><br>' + (l as string[]).map(pl).join('') + '</p>').join('') +
@@ -173,9 +173,9 @@ function source(key: string) {
 
 function route() {
   const h = location.hash || '#/'; if (hist[hist.length - 1] !== h) hist.push(h); const [, a, b] = h.split('/');
-  document.querySelectorAll('.tabs a').forEach(x => x.classList.toggle('on', (x as HTMLElement).dataset.t === ({ p: 'p', '': 'p', graph: 'graph', tree: 'tree', sources: 'sources', s: 'sources' } as any)[a ?? '']));
+  document.querySelectorAll('.tabs a').forEach(x => x.classList.toggle('on', (x as HTMLElement).dataset.t === ({ p: 'p', '': 'tree', graph: 'graph', tree: 'tree', sources: 'sources', s: 'sources' } as any)[a ?? '']));
   const id = b && decodeURIComponent(b);
-  const isTree = a === 'tree';
+  const isTree = a === 'tree' || !a;
   document.body.classList.toggle('tree-mode', isTree);
   if (!isTree && cleanupTree) { cleanupTree(); cleanupTree = null; }
   if (a === 'p' && id) person(id); else if (a === 'graph') graph(id || undefined); else if (isTree) tree(id || undefined); else if (a === 'sources') sources(); else if (a === 's' && id) source(id); else people();
