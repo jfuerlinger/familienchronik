@@ -1,2 +1,6 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ base: '/familienchronik/' });
+import { resolveBase } from './src/base-config.mjs';
+
+export default defineConfig({
+  base: resolveBase(process.env),
+});
