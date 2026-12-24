@@ -7,9 +7,9 @@ test('alle Markdown-Dateien parsbar und mit id', () => {
   for (const k of ['trees', 'people', 'sources']) for (const f of c[k]) assert.ok(f.data && f.data.id, f.file);
   assert.equal(c.trees.length, 2, 'Beide Stammbäume (leitner & fuerlinger) vorhanden');
   assert.deepEqual(c.trees.map(t => t.data.id).sort(), ['fuerlinger', 'leitner']);
-  assert.equal(c.people.length, 929, 'Exakt 929 Personen (810 Fürlinger + 119 Leitner)');
+  assert.equal(c.people.length, 1359, 'Exakt 1359 Personen (1240 Fürlinger + 119 Leitner)');
   const byTree = c.people.reduce((acc, p) => { acc[p.data.tree] = (acc[p.data.tree] || 0) + 1; return acc; }, {});
-  assert.equal(byTree.fuerlinger, 810, 'Exakt 810 Fürlinger-Personen');
+  assert.equal(byTree.fuerlinger, 1240, 'Exakt 1240 Fürlinger-Personen');
   assert.equal(byTree.leitner, 119, 'Exakt 119 Leitner-Personen');
   assert.ok(c.sources.length >= 150, 'Mindestens 149 Quellen (143 Leitner-Fotos + 7 Fürlinger/Brücken-Quellen)');
 });

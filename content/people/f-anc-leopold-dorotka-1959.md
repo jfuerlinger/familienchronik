@@ -1,0 +1,43 @@
+---
+id: "f-anc-leopold-dorotka-1959"
+name: "Leopold Dorotka"
+birthName: null
+tree: "fuerlinger"
+branch: "fuerlinger"
+generation: 12
+birthDate: "14.10.1959"
+birthPlace: null
+deathDate: null
+deathPlace: null
+occupation: null
+role: null
+places: []
+parents: []
+partners: [{"id":"f-ego-055","name":null,"marriageDate":null,"marriagePlace":null}]
+children: ["f-anc-marion-dorotka-1981","f-anc-simon-florian-dorotka-1983","f-anc-florian-michael-dorotka-1989"]
+siblings: []
+related: []
+sources: ["fuerlinger/ancestry-de-fuerlinger-familienstammbaum"]
+---
+
+# Leopold Dorotka
+
+*Stammbaum Fürlinger · Zweig fuerlinger · Generation 12*
+
+## Lebensdaten
+
+- **Geboren:** 14.10.1959
+- **Gestorben:** –
+
+## Details
+
+Erfasst im Ancestry.de-Stammbaum „Fürlinger-Familienstammbaum“ (GEDCOM-Export vom 24.12.2026, Stand 15.01.2026).
+
+## Familie
+
+- **Partner/in:** [Marion Fürlinger](./f-ego-055.md)
+- **Kinder:** [Marion Dorotka](./f-anc-marion-dorotka-1981.md), [Simon Florian Dorotka](./f-anc-simon-florian-dorotka-1983.md), [Florian Michael Dorotka](./f-anc-florian-michael-dorotka-1989.md)
+
+## Quellen
+
+- [Ancestry.de Export 24.12.2026 – Ancestry.de – Fürlinger-Familienstammbaum (Export 24.12.2026, Stand 15.01.2026)](../sources/fuerlinger/ancestry-de-fuerlinger-familienstammbaum.md)

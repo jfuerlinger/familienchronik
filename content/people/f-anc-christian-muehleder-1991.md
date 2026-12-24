@@ -1,0 +1,43 @@
+---
+id: "f-anc-christian-muehleder-1991"
+name: "Christian Mühleder"
+birthName: null
+tree: "fuerlinger"
+branch: "fuerlinger"
+generation: 14
+birthDate: "23.03.1991"
+birthPlace: null
+deathDate: null
+deathPlace: null
+occupation: null
+role: null
+places: []
+parents: ["f-anc-august-muehleder","f-ego-039"]
+partners: []
+children: []
+siblings: ["f-anc-markus-muehleder-1998","f-anc-stefan-muehleder-1994","f-anc-harald-muehleder-1991"]
+related: []
+sources: ["fuerlinger/ancestry-de-fuerlinger-familienstammbaum"]
+---
+
+# Christian Mühleder
+
+*Stammbaum Fürlinger · Zweig fuerlinger · Generation 14*
+
+## Lebensdaten
+
+- **Geboren:** 23.03.1991
+- **Gestorben:** –
+
+## Details
+
+Erfasst im Ancestry.de-Stammbaum „Fürlinger-Familienstammbaum“ (GEDCOM-Export vom 24.12.2026, Stand 15.01.2026).
+
+## Familie
+
+- **Eltern:** [August Mühleder](./f-anc-august-muehleder.md), [Monika Denkmaier](./f-ego-039.md)
+- **Geschwister:** [Markus Mühleder](./f-anc-markus-muehleder-1998.md), [Stefan Mühleder](./f-anc-stefan-muehleder-1994.md), [Harald Mühleder](./f-anc-harald-muehleder-1991.md)
+
+## Quellen
+
+- [Ancestry.de Export 24.12.2026 – Ancestry.de – Fürlinger-Familienstammbaum (Export 24.12.2026, Stand 15.01.2026)](../sources/fuerlinger/ancestry-de-fuerlinger-familienstammbaum.md)

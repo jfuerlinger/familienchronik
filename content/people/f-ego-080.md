@@ -5,7 +5,7 @@ birthName: null
 tree: "fuerlinger"
 branch: "wurm_gstoettner"
 generation: 13
-birthDate: null
+birthDate: "27.08.1969"
 birthPlace: null
 deathDate: null
 deathPlace: null
@@ -17,7 +17,7 @@ partners: []
 children: []
 siblings: ["f-ego-081"]
 related: []
-sources: ["fuerlinger/ego.ahn"]
+sources: ["fuerlinger/ego.ahn","fuerlinger/ancestry-de-fuerlinger-familienstammbaum"]
 ---
 
 # Heike Ehmann
@@ -26,12 +26,12 @@ sources: ["fuerlinger/ego.ahn"]
 
 ## Lebensdaten
 
-- **Geboren:** –
+- **Geboren:** 27.08.1969
 - **Gestorben:** –
 
 ## Details
 
-Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED).
+Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED). Ergänzt aus dem Ancestry.de-Stammbaum „Fürlinger-Familienstammbaum“ (GEDCOM-Export vom 24.12.2026, Stand 15.01.2026).
 
 ## Familie
 
@@ -41,3 +41,4 @@ Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED).
 ## Quellen
 
 - [Fam_Chronik/ego.ahn – Familienchronik Fürlinger – Hauptdatei (ego.ahn / EGO.GED / EGO.TXT)](../sources/fuerlinger/ego-ahn.md)
+- [Ancestry.de Export 24.12.2026 – Ancestry.de – Fürlinger-Familienstammbaum (Export 24.12.2026, Stand 15.01.2026)](../sources/fuerlinger/ancestry-de-fuerlinger-familienstammbaum.md)
