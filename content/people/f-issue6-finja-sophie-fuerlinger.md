@@ -11,13 +11,13 @@ deathDate: null
 deathPlace: null
 occupation: null
 role: null
-places: []
+places: ["Linz"]
 parents: ["f-ego-005","f-issue6-daniela-fuerlinger-ther"]
 partners: []
 children: []
 siblings: ["f-issue6-lea-marie-fuerlinger"]
 related: []
-sources: ["fuerlinger/github-issue-6"]
+sources: ["fuerlinger/github-issue-6","fuerlinger/ancestry-de-fuerlinger-familienstammbaum"]
 ---
 
 # Finja Sophie Fürlinger
@@ -28,10 +28,11 @@ sources: ["fuerlinger/github-issue-6"]
 
 - **Geboren:** 29.07.2021
 - **Gestorben:** –
+- **Orte:** Linz
 
 ## Details
 
-Erfasst auf Basis von GitHub Issue #6 (Angabe von Josef Fürlinger, 20.12.2026).
+Erfasst auf Basis von GitHub Issue #6 (Angabe von Josef Fürlinger, 20.12.2026). Ergänzt aus dem Ancestry.de-Stammbaum „Fürlinger-Familienstammbaum“ (GEDCOM-Export vom 24.12.2026, Stand 15.01.2026).
 
 ## Familie
 
@@ -41,3 +42,4 @@ Erfasst auf Basis von GitHub Issue #6 (Angabe von Josef Fürlinger, 20.12.2026).
 ## Quellen
 
 - [GitHub Issue #6 – Korrektur/Ergänzung: Josef Fürlinger (f-ego-005)](../sources/fuerlinger/github-issue-6.md)
+- [Ancestry.de Export 24.12.2026 – Ancestry.de – Fürlinger-Familienstammbaum (Export 24.12.2026, Stand 15.01.2026)](../sources/fuerlinger/ancestry-de-fuerlinger-familienstammbaum.md)

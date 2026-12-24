@@ -5,19 +5,19 @@ birthName: null
 tree: "fuerlinger"
 branch: "wurm_gstoettner"
 generation: 11
-birthDate: "Reichenthal"
+birthDate: "11.12.1907, Reichenthal"
 birthPlace: null
 deathDate: "10.06.1996, Reichenthal"
 deathPlace: null
 occupation: null
 role: "Pfarrhaushälterin"
-places: ["Reichenthal"]
+places: ["Reichenthal","Reichenthal 27, Urfahr-Umgebung"]
 parents: ["f-ego-010","f-ego-011"]
 partners: []
 children: []
 siblings: ["f-ego-007","f-ego-025","f-ego-026","f-ego-027","f-ego-143","f-ego-144","f-ego-145","f-ego-146","f-ego-147","f-ego-148"]
 related: []
-sources: ["fuerlinger/ego.ahn"]
+sources: ["fuerlinger/ego.ahn","fuerlinger/ancestry-de-fuerlinger-familienstammbaum"]
 ---
 
 # Theresia Wurm
@@ -28,13 +28,13 @@ sources: ["fuerlinger/ego.ahn"]
 
 ## Lebensdaten
 
-- **Geboren:** Reichenthal
+- **Geboren:** 11.12.1907, Reichenthal
 - **Gestorben:** 10.06.1996, Reichenthal
-- **Orte:** Reichenthal
+- **Orte:** Reichenthal, Reichenthal 27, Urfahr-Umgebung
 
 ## Details
 
-Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED).
+Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED). Ergänzt aus dem Ancestry.de-Stammbaum „Fürlinger-Familienstammbaum“ (GEDCOM-Export vom 24.12.2026, Stand 15.01.2026).
 
 ## Familie
 
@@ -44,3 +44,4 @@ Erfasst in der Familienchronik Fürlinger (ego.ahn / EGO.GED).
 ## Quellen
 
 - [Fam_Chronik/ego.ahn – Familienchronik Fürlinger – Hauptdatei (ego.ahn / EGO.GED / EGO.TXT)](../sources/fuerlinger/ego-ahn.md)
+- [Ancestry.de Export 24.12.2026 – Ancestry.de – Fürlinger-Familienstammbaum (Export 24.12.2026, Stand 15.01.2026)](../sources/fuerlinger/ancestry-de-fuerlinger-familienstammbaum.md)

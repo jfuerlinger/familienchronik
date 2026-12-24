@@ -20,10 +20,10 @@ const contentPath = path.resolve(path.dirname(new URL(import.meta.url).pathname)
 const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 const byId = new Map(content.people.map(p => [p.id, p]));
 
-test('filterPeopleByTree filtert korrekt nach Alle (929), Fürlinger (810) und Leitner (119)', () => {
-  assert.equal(filterPeopleByTree(content.people, '').length, 929);
-  assert.equal(filterPeopleByTree(content.people, 'all').length, 929);
-  assert.equal(filterPeopleByTree(content.people, 'fuerlinger').length, 810);
+test('filterPeopleByTree filtert korrekt nach Alle (1359), Fürlinger (1240) und Leitner (119)', () => {
+  assert.equal(filterPeopleByTree(content.people, '').length, 1359);
+  assert.equal(filterPeopleByTree(content.people, 'all').length, 1359);
+  assert.equal(filterPeopleByTree(content.people, 'fuerlinger').length, 1240);
   assert.equal(filterPeopleByTree(content.people, 'leitner').length, 119);
 });
 
